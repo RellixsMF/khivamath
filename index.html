@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KHIVA MATH | Sadulla Otayev</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy2: #0f2040;
+    --blue: #1a4fd6;
+    --blue2: #2563eb;
+    --gold: #f59e0b;
+    --gold2: #fbbf24;
+    --light: #f8faff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --white: #ffffff;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --radius: 16px;
+    --shadow: 0 8px 40px rgba(26,79,214,0.10);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--light); color: var(--text); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(10,22,40,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px; text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--blue), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 900; color: white;
+    box-shadow: 0 4px 16px rgba(26,79,214,0.4);
+  }
+  .nav-logo-text { color: white; }
+  .nav-logo-text span:first-child { display: block; font-weight: 700; font-size: 16px; letter-spacing: 0.5px; }
+  .nav-logo-text span:last-child { display: block; font-size: 11px; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; }
+  .nav-links { display: flex; align-items: center; gap: 32px; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--blue), var(--blue2));
+    color: white; padding: 10px 22px; border-radius: 10px;
+    text-decoration: none; font-weight: 600; font-size: 14px;
+    box-shadow: 0 4px 16px rgba(26,79,214,0.35);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,79,214,0.45); color: white; }
+  .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; }
+  .burger span { display: block; width: 24px; height: 2px; background: white; border-radius: 2px; transition: .3s; }
+  .mobile-menu {
+    display: none; position: fixed; top: 70px; left: 0; right: 0; z-index: 999;
+    background: rgba(10,22,40,0.98); padding: 20px 5%; flex-direction: column; gap: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 16px; font-weight: 500; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 100px 5% 60px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 70% 50%, rgba(26,79,214,0.18) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(245,158,11,0.08) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(var(--blue) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--blue) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 700px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(26,79,214,0.2); border: 1px solid rgba(26,79,214,0.4);
+    color: var(--gold); padding: 8px 18px; border-radius: 50px;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 28px;
+    animation: fadeInUp .6s ease both;
+  }
+  .hero-badge i { font-size: 12px; }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 80px);
+    font-weight: 900; color: white; line-height: 1.05;
+    margin-bottom: 24px;
+    animation: fadeInUp .6s .1s ease both;
+  }
+  .hero h1 span { color: var(--gold); display: block; }
+  .hero p {
+    font-size: 18px; color: rgba(255,255,255,0.65); line-height: 1.7;
+    margin-bottom: 40px; max-width: 500px;
+    animation: fadeInUp .6s .2s ease both;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; animation: fadeInUp .6s .3s ease both; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--blue), var(--blue2));
+    color: white; padding: 16px 32px; border-radius: 12px;
+    text-decoration: none; font-weight: 700; font-size: 16px;
+    box-shadow: 0 8px 32px rgba(26,79,214,0.4);
+    transition: transform .2s, box-shadow .2s; display: flex; align-items: center; gap: 10px;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(26,79,214,0.5); }
+  .btn-secondary {
+    border: 1px solid rgba(255,255,255,0.2); color: white;
+    padding: 16px 32px; border-radius: 12px; text-decoration: none;
+    font-weight: 600; font-size: 16px; transition: .2s; display: flex; align-items: center; gap: 10px;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats {
+    position: relative; z-index: 2; display: flex; gap: 40px; margin-top: 60px; flex-wrap: wrap;
+    animation: fadeInUp .6s .4s ease both;
+  }
+  .stat {}
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 900; color: var(--gold); }
+  .stat-label { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+  /* SECTIONS */
+  section { padding: 90px 5%; }
+  .section-tag {
+    display: inline-block; background: rgba(26,79,214,0.08); color: var(--blue2);
+    border: 1px solid rgba(26,79,214,0.15); padding: 6px 16px; border-radius: 50px;
+    font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 48px); font-weight: 900; color: var(--navy); line-height: 1.1; margin-bottom: 16px;
+  }
+  .section-sub { font-size: 17px; color: var(--muted); max-width: 540px; line-height: 1.6; margin-bottom: 52px; }
+
+  /* ABOUT */
+  #about { background: white; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .about-features { display: grid; gap: 20px; }
+  .about-feat {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 20px; border-radius: var(--radius); border: 1px solid var(--border);
+    transition: .2s;
+  }
+  .about-feat:hover { border-color: var(--blue2); box-shadow: var(--shadow); }
+  .about-feat-icon {
+    width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+    background: linear-gradient(135deg, rgba(26,79,214,0.1), rgba(26,79,214,0.05));
+    display: flex; align-items: center; justify-content: center; color: var(--blue2); font-size: 22px;
+  }
+  .about-feat h4 { font-weight: 700; margin-bottom: 4px; }
+  .about-feat p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .about-visual {
+    background: linear-gradient(135deg, var(--navy), var(--navy2));
+    border-radius: 24px; padding: 48px 40px; color: white; position: relative; overflow: hidden;
+  }
+  .about-visual::before {
+    content: '∑'; position: absolute; right: -20px; bottom: -40px;
+    font-size: 200px; font-family: 'Playfair Display', serif; color: rgba(255,255,255,0.03); line-height: 1;
+  }
+  .about-visual h3 { font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 8px; }
+  .about-visual p { color: rgba(255,255,255,0.6); margin-bottom: 32px; font-size: 15px; }
+  .contact-cards { display: flex; flex-direction: column; gap: 12px; }
+  .contact-card {
+    display: flex; align-items: center; gap: 14px;
+    background: rgba(255,255,255,0.07); border-radius: 12px; padding: 14px 18px;
+    text-decoration: none; color: white; transition: .2s;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .contact-card:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.15); color: white; }
+  .contact-card i { font-size: 20px; width: 28px; text-align: center; }
+  .contact-card i.fa-telegram { color: #2AABEE; }
+  .contact-card i.fa-phone { color: var(--gold); }
+  .contact-card span { font-weight: 500; font-size: 15px; }
+
+  /* COURSES */
+  #courses { background: var(--light); }
+  .courses-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .course-card {
+    background: white; border-radius: var(--radius); padding: 32px;
+    border: 1px solid var(--border); transition: .25s;
+    position: relative; overflow: hidden;
+  }
+  .course-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--blue), var(--blue2));
+    opacity: 0; transition: .25s;
+  }
+  .course-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: rgba(26,79,214,0.2); }
+  .course-card:hover::before { opacity: 1; }
+  .course-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    background: linear-gradient(135deg, rgba(26,79,214,0.1), rgba(26,79,214,0.05));
+    display: flex; align-items: center; justify-content: center;
+    color: var(--blue2); font-size: 26px; margin-bottom: 20px;
+  }
+  .course-card h3 { font-weight: 700; font-size: 18px; margin-bottom: 8px; }
+  .course-card p { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+  .course-tag {
+    display: inline-block; background: rgba(26,79,214,0.08); color: var(--blue2);
+    font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 50px;
+  }
+
+  /* TEACHERS */
+  #teachers { background: white; }
+  .teachers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+  .teacher-card {
+    background: var(--light); border-radius: var(--radius); padding: 36px 28px;
+    border: 1px solid var(--border); text-align: center; transition: .25s; position: relative;
+  }
+  .teacher-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: rgba(26,79,214,0.2); }
+  .teacher-card.head { background: linear-gradient(135deg, var(--navy), #162d55); color: white; border-color: transparent; }
+  .teacher-avatar {
+    width: 90px; height: 90px; border-radius: 50%; margin: 0 auto 20px;
+    background: linear-gradient(135deg, var(--blue), var(--blue2));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 900; color: white;
+    box-shadow: 0 8px 24px rgba(26,79,214,0.3);
+  }
+  .teacher-card.head .teacher-avatar { background: linear-gradient(135deg, var(--gold), #f97316); box-shadow: 0 8px 24px rgba(245,158,11,0.4); }
+  .teacher-badge {
+    position: absolute; top: 20px; right: 20px;
+    background: var(--gold); color: var(--navy);
+    font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 50px; letter-spacing: 0.5px;
+  }
+  .teacher-card h3 { font-weight: 700; font-size: 20px; margin-bottom: 4px; }
+  .teacher-card.head h3 { color: white; }
+  .teacher-role { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+  .teacher-card.head .teacher-role { color: rgba(255,255,255,0.6); }
+  .teacher-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .teacher-card.head .teacher-desc { color: rgba(255,255,255,0.7); }
+
+  /* PRICING */
+  #pricing { background: var(--light); }
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .price-card {
+    background: white; border-radius: var(--radius); padding: 36px 32px;
+    border: 1px solid var(--border); transition: .25s; position: relative;
+  }
+  .price-card.featured {
+    background: linear-gradient(145deg, var(--navy), #1a3a6e);
+    border-color: transparent; color: white;
+    transform: scale(1.03);
+    box-shadow: 0 24px 60px rgba(10,22,40,0.25);
+  }
+  .price-card:not(.featured):hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .price-popular {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--gold); color: var(--navy);
+    font-size: 12px; font-weight: 800; padding: 5px 18px; border-radius: 50px; white-space: nowrap;
+    letter-spacing: 0.5px;
+  }
+  .price-class { font-size: 13px; font-weight: 700; color: var(--blue2); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .price-card.featured .price-class { color: var(--gold); }
+  .price-card h3 { font-weight: 700; font-size: 20px; margin-bottom: 20px; }
+  .price-card.featured h3 { color: white; }
+  .price-amount { display: flex; align-items: baseline; gap: 6px; margin-bottom: 24px; }
+  .price-num { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 900; color: var(--navy); }
+  .price-card.featured .price-num { color: var(--gold); }
+  .price-period { font-size: 14px; color: var(--muted); }
+  .price-card.featured .price-period { color: rgba(255,255,255,0.6); }
+  .price-features { list-style: none; margin-bottom: 32px; display: flex; flex-direction: column; gap: 10px; }
+  .price-features li { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+  .price-features li i { color: #10b981; font-size: 16px; width: 18px; }
+  .price-features li.no i { color: #ef4444; }
+  .price-features li.no { color: var(--muted); }
+  .price-card.featured .price-features li { color: rgba(255,255,255,0.85); }
+  .price-card.featured .price-features li.no { color: rgba(255,255,255,0.4); }
+  .price-card.featured .price-features li.no i { color: rgba(255,255,255,0.3); }
+  .price-btn {
+    display: block; text-align: center; padding: 14px;
+    border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 15px; transition: .2s;
+    background: rgba(26,79,214,0.08); color: var(--blue2); border: 1px solid rgba(26,79,214,0.2);
+  }
+  .price-btn:hover { background: rgba(26,79,214,0.15); }
+  .price-card.featured .price-btn {
+    background: var(--gold); color: var(--navy); border-color: transparent;
+    box-shadow: 0 8px 24px rgba(245,158,11,0.35);
+  }
+  .price-card.featured .price-btn:hover { background: var(--gold2); }
+
+  /* RESULTS */
+  #results { background: white; }
+  .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .result-card {
+    background: var(--light); border-radius: var(--radius); padding: 28px;
+    border: 1px solid var(--border); text-align: center; transition: .2s;
+  }
+  .result-card:hover { border-color: var(--gold); box-shadow: 0 8px 24px rgba(245,158,11,0.1); }
+  .result-score {
+    font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 900; color: var(--blue2);
+    margin-bottom: 4px;
+  }
+  .result-name { font-weight: 700; margin-bottom: 4px; }
+  .result-subject { font-size: 13px; color: var(--muted); }
+  .result-stars { color: var(--gold); font-size: 14px; margin-top: 12px; }
+
+  /* REVIEWS */
+  #reviews { background: var(--light); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .review-card {
+    background: white; border-radius: var(--radius); padding: 28px;
+    border: 1px solid var(--border); transition: .2s;
+  }
+  .review-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .review-stars { color: var(--gold); font-size: 14px; margin-bottom: 14px; }
+  .review-text { font-size: 15px; color: var(--text); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+  .review-author { display: flex; align-items: center; gap: 12px; }
+  .review-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--blue2));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; color: white; font-size: 16px;
+  }
+  .review-author-name { font-weight: 700; font-size: 14px; }
+  .review-author-class { font-size: 12px; color: var(--muted); }
+
+  /* REVIEW FORM */
+  .review-form-wrap {
+    margin-top: 48px; background: white; border-radius: var(--radius); padding: 36px;
+    border: 1px solid var(--border); max-width: 600px; margin-left: auto; margin-right: auto; margin-top: 48px;
+  }
+  .review-form-wrap h3 { font-weight: 700; font-size: 20px; margin-bottom: 8px; }
+  .review-form-wrap p { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+  .star-select { display: flex; gap: 8px; margin-bottom: 20px; }
+  .star-select i { font-size: 28px; cursor: pointer; color: #cbd5e1; transition: .15s; }
+  .star-select i.active, .star-select i:hover { color: var(--gold); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .form-group label { font-size: 13px; font-weight: 600; color: var(--text); }
+  .form-group input, .form-group textarea, .form-group select {
+    border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text);
+    outline: none; transition: .2s; background: var(--light); resize: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--blue2); box-shadow: 0 0 0 3px rgba(26,79,214,0.08);
+  }
+  .submit-btn {
+    background: linear-gradient(135deg, var(--blue), var(--blue2));
+    color: white; border: none; padding: 14px 32px; border-radius: 12px;
+    font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 700;
+    cursor: pointer; transition: .2s; width: 100%;
+  }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,79,214,0.35); }
+  .form-success {
+    display: none; text-align: center; padding: 24px;
+    background: rgba(16,185,129,0.08); border-radius: 12px; border: 1px solid rgba(16,185,129,0.2);
+    color: #10b981; font-weight: 600;
+  }
+
+  /* CONTACT */
+  #contact { background: var(--navy); }
+  #contact .section-title { color: white; }
+  #contact .section-sub { color: rgba(255,255,255,0.55); }
+  #contact .section-tag { background: rgba(26,79,214,0.3); color: var(--gold); border-color: rgba(26,79,214,0.4); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .contact-info { display: flex; flex-direction: column; gap: 16px; }
+  .contact-item {
+    display: flex; align-items: center; gap: 16px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px; padding: 18px 22px; text-decoration: none; transition: .2s;
+  }
+  .contact-item:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.15); }
+  .contact-item-icon {
+    width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+  }
+  .contact-item-icon.tg { background: rgba(42,171,238,0.15); color: #2AABEE; }
+  .contact-item-icon.ch { background: rgba(42,171,238,0.1); color: #2AABEE; }
+  .contact-item-icon.ph { background: rgba(245,158,11,0.15); color: var(--gold); }
+  .contact-item-label { font-size: 12px; color: rgba(255,255,255,0.45); margin-bottom: 2px; }
+  .contact-item-value { color: white; font-weight: 600; font-size: 15px; }
+  .contact-form-box {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius); padding: 36px;
+  }
+  .contact-form-box h3 { color: white; font-weight: 700; font-size: 22px; margin-bottom: 24px; }
+  .contact-form-box .form-group label { color: rgba(255,255,255,0.75); }
+  .contact-form-box input, .contact-form-box textarea, .contact-form-box select {
+    background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.12); color: white;
+  }
+  .contact-form-box input::placeholder, .contact-form-box textarea::placeholder { color: rgba(255,255,255,0.3); }
+  .contact-form-box input:focus, .contact-form-box textarea:focus { background: rgba(255,255,255,0.09); border-color: var(--blue2); }
+
+  /* FOOTER */
+  footer {
+    background: #060e1c; color: rgba(255,255,255,0.45); text-align: center;
+    padding: 28px 5%; font-size: 13px; border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  footer span { color: var(--gold); }
+
+  /* FLOATING BTNS */
+  .float-btns { position: fixed; bottom: 28px; right: 24px; display: flex; flex-direction: column; gap: 12px; z-index: 999; }
+  .float-btn {
+    width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    text-decoration: none; font-size: 24px; box-shadow: 0 8px 24px rgba(0,0,0,0.25); transition: .2s;
+  }
+  .float-btn:hover { transform: scale(1.1); }
+  .float-btn.tg { background: #2AABEE; color: white; }
+  .float-btn.ph { background: var(--gold); color: white; }
+
+  /* ANIMATIONS */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .price-card.featured { transform: scale(1); }
+    .nav-links { display: none; }
+    .burger { display: flex; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 70px 4%; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">KM</div>
+    <div class="nav-logo-text">
+      <span>KHIVA MATH</span>
+      <span>O'quv Markazi</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#about">Biz haqimizda</a>
+    <a href="#courses">Kurslar</a>
+    <a href="#teachers">O'qituvchilar</a>
+    <a href="#pricing">Narxlar</a>
+    <a href="#reviews">Sharhlar</a>
+    <a href="#contact" class="nav-cta">Bog'lanish</a>
+  </div>
+  <div class="burger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">Biz haqimizda</a>
+  <a href="#courses" onclick="toggleMenu()">Kurslar</a>
+  <a href="#teachers" onclick="toggleMenu()">O'qituvchilar</a>
+  <a href="#pricing" onclick="toggleMenu()">Narxlar</a>
+  <a href="#reviews" onclick="toggleMenu()">Sharhlar</a>
+  <a href="#contact" onclick="toggleMenu()">Bog'lanish</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div>
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fas fa-star"></i> Xiva shahrining №1 matematika markazi</div>
+      <h1>Matematikani <span>mukammal</span> o'rganing</h1>
+      <p>7-sinfdan DTM va olimpiadagacha — har bir o'quvchi uchun moslashtirilgan ta'lim. Natija kafolatli.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary"><i class="fas fa-paper-plane"></i> Ro'yxatdan o'tish</a>
+        <a href="https://t.me/khiva_math" target="_blank" class="btn-secondary"><i class="fab fa-telegram"></i> Telegram kanal</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Bitiruvchilar</div></div>
+      <div class="stat"><div class="stat-num">95%</div><div class="stat-label">DTM muvaffaqiyati</div></div>
+      <div class="stat"><div class="stat-num">8+</div><div class="stat-label">Yillik tajriba</div></div>
+      <div class="stat"><div class="stat-num">3</div><div class="stat-label">Mutaxassis o'qituvchi</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <div class="section-tag">Biz haqimizda</div>
+      <h2 class="section-title">Nima uchun Khiva Math?</h2>
+      <p class="section-sub">Biz nafaqat matematika o'rgatamiz — o'quvchini mantiqiy tafakkur va mustaqil fikrlashga tayyorlaymiz.</p>
+      <div class="about-features">
+        <div class="about-feat">
+          <div class="about-feat-icon"><i class="fas fa-bullseye"></i></div>
+          <div>
+            <h4>Natijaga yo'naltirilgan</h4>
+            <p>Har bir o'quvchining maqsadiga qarab individual o'quv reja tuziladi.</p>
+          </div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon"><i class="fas fa-users"></i></div>
+          <div>
+            <h4>Kichik guruhlar</h4>
+            <p>Guruhda 4–10 o'quvchi, shuning uchun har biri e'tibor oladi.</p>
+          </div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon"><i class="fas fa-chart-line"></i></div>
+          <div>
+            <h4>Doimiy monitoring</h4>
+            <p>Haftalik testlar va ota-onalarga hisobot. Progress har doim ko'rinadi.</p>
+          </div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon"><i class="fas fa-certificate"></i></div>
+          <div>
+            <h4>Milliy sertifikatlar</h4>
+            <p>O'quvchilarimiz milliy imtihonlarda yuqori natijalar ko'rsatmoqda.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <h3>Bizga qo'shiling</h3>
+      <p>Telegram orqali aloqaga chiqing yoki qo'ng'iroq qiling</p>
+      <div class="contact-cards">
+        <a href="https://t.me/SADULLA_OTAYEV" target="_blank" class="contact-card">
+          <i class="fab fa-telegram"></i>
+          <span>@SADULLA_OTAYEV</span>
+        </a>
+        <a href="https://t.me/khiva_math" target="_blank" class="contact-card">
+          <i class="fab fa-telegram"></i>
+          <span>@khiva_math kanal</span>
+        </a>
+        <a href="tel:+998914250740" class="contact-card">
+          <i class="fas fa-phone"></i>
+          <span>91-425-07-40</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="section-tag">Kurslar</div>
+  <h2 class="section-title">Barcha sinf va darajalar</h2>
+  <p class="section-sub">7-sinfdan boshlab DTM va olimpiadagacha — har bir bosqich uchun maxsus dastur.</p>
+  <div class="courses-grid reveal">
+    <div class="course-card">
+      <div class="course-icon"><i class="fas fa-seedling"></i></div>
+      <h3>7–8-sinf</h3>
+      <p>Algebra va geometriya asoslari. Mustahkam poydevor yaratish. O'quvchilarni keyingi bosqichlarga tayyorlash.</p>
+      <span class="course-tag">Asosiy bosqich</span>
+    </div>
+    <div class="course-card">
+      <div class="course-icon"><i class="fas fa-graduation-cap"></i></div>
+      <h3>9-sinf</h3>
+      <p>O'rta bosqich. Funksiyalar, tenglamalar, trigonometriya. DTM yo'nalishiga kirish.</p>
+      <span class="course-tag">O'rta bosqich</span>
+    </div>
+    <div class="course-card">
+      <div class="course-icon"><i class="fas fa-rocket"></i></div>
+      <h3>10–11-sinf DTM</h3>
+      <p>DTM va AT imtihonlariga intensiv tayyorgarlik. Mock testlar va haqiqiy variant tahlili.</p>
+      <span class="course-tag">DTM tayyorlov</span>
+    </div>
+    <div class="course-card">
+      <div class="course-icon"><i class="fas fa-trophy"></i></div>
+      <h3>Olimpiada</h3>
+      <p>Viloyat va respublika olimpiadalariga tayyorlash. Murakkab masalalar yechish strategiyasi.</p>
+      <span class="course-tag">Olimpiada</span>
+    </div>
+    <div class="course-card">
+      <div class="course-icon"><i class="fas fa-user-tie"></i></div>
+      <h3>Individual darslar</h3>
+      <p>Bir-bir format. Siz tanlagan mavzu, qulay vaqt, to'liq e'tibor. Online yoki offline.</p>
+      <span class="course-tag">Individual</span>
+    </div>
+    <div class="course-card">
+      <div class="course-icon"><i class="fas fa-video"></i></div>
+      <h3>Online format</h3>
+      <p>Masofadan turib o'qish imkoniyati. Video materiallar, onlayn testlar va o'qituvchi bilan chat.</p>
+      <span class="course-tag">Online</span>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHERS -->
+<section id="teachers">
+  <div class="section-tag">Jamoamiz</div>
+  <h2 class="section-title">O'qituvchilar</h2>
+  <p class="section-sub">Tajribali va sertifikatlangan mutaxassislar jamoasi.</p>
+  <div class="teachers-grid reveal">
+    <div class="teacher-card head">
+      <div class="teacher-badge">1-Ustoz</div>
+      <div class="teacher-avatar">SO</div>
+      <h3>Sadulla Otayev</h3>
+      <div class="teacher-role">Bosh o'qituvchi · Asoschisi</div>
+      <p class="teacher-desc">Matematika olimpiadasi g'oliblari murabbiysi. 8+ yillik pedagoglik tajribasi. DTM va AT imtihonlarida 95% muvaffaqiyat ko'rsatkichi.</p>
+    </div>
+    <div class="teacher-card">
+      <div class="teacher-avatar">XO</div>
+      <h3>Xayrulla</h3>
+      <div class="teacher-role">Matematika o'qituvchisi</div>
+      <p class="teacher-desc">Algebra va analiz fanlarida mutaxassis. Kichik guruh darslari va individual mashg'ulotlar olib boradi.</p>
+    </div>
+    <div class="teacher-card">
+      <div class="teacher-avatar">UB</div>
+      <h3>Umidbek</h3>
+      <div class="teacher-role">Matematika o'qituvchisi</div>
+      <p class="teacher-desc">Geometriya va trigonometriya bo'yicha ixtisoslashgan. O'quvchilarni olimpiadaga tayyorlash tajribasi mavjud.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-tag">Narxlar</div>
+  <h2 class="section-title">Qulay narxlar</h2>
+  <p class="section-sub">Har bir oila budjeti uchun mos variant. Hech qanday yashirin to'lovlar yo'q.</p>
+  <div class="pricing-grid reveal">
+    <div class="price-card">
+      <div class="price-class">Guruh darslari</div>
+      <h3>Standart kurs</h3>
+      <div class="price-amount">
+        <span class="price-num">350-450</span>
+        <span class="price-period">ming/so'm/oy</span>
+      </div>
+      <ul class="price-features">
+        <li><i class="fas fa-check-circle"></i> Guruh darslari (6–10 kishi)</li>
+        <li><i class="fas fa-check-circle"></i> Haftada 3 kun</li>
+        <li><i class="fas fa-check-circle"></i> Bepul darsliklar</li>
+        <li><i class="fas fa-check-circle"></i> Test variantlari</li>
+        <li><i class="fas fa-check-circle"></i> Telegram guruh</li>
+        <li><i class="fas fa-times-circle"></i> Individual e'tibor</li>
+        <li><i class="fas fa-times-circle"></i> Video darslar arxivi</li>
+      </ul>
+      <a href="https://t.me/SADULLA_OTAYEV" target="_blank" class="price-btn">Ro'yxatdan o'tish</a>
+    </div>
+
+    <div class="price-card featured">
+      <div class="price-popular">Eng mashhur</div>
+      <div class="price-class">DTM Tayyorlov</div>
+      <h3>DTM Intensiv</h3>
+      <div class="price-amount">
+        <span class="price-num">450</span>
+        <span class="price-period">ming/so'm/oy</span>
+      </div>
+      <ul class="price-features">
+        <li><i class="fas fa-check-circle"></i> Kichik guruh (4–6 kishi)</li>
+        <li><i class="fas fa-check-circle"></i> Haftada 5 kun</li>
+        <li><i class="fas fa-check-circle"></i> Barcha materiallar</li>
+        <li><i class="fas fa-check-circle"></i> Mock DTM testlari</li>
+        <li><i class="fas fa-check-circle"></i> O'qituvchi bilan chat</li>
+        <li><i class="fas fa-check-circle"></i> Video darslar arxivi</li>
+        <li><i class="fas fa-check-circle"></i> Haftalik hisobot</li>
+      </ul>
+      <a href="https://t.me/SADULLA_OTAYEV" target="_blank" class="price-btn">Ro'yxatdan o'tish</a>
+    </div>
+
+    <div class="price-card">
+      <div class="price-class">Individual</div>
+      <h3>O'nline darslar</h3>
+      <div class="price-amount">
+        <span class="price-num">150 <span>
+        <span class="price-period">ming/so'm/oyt</span>
+      </div>
+      <ul class="price-features">
+        <li><i class="fas fa-check-circle"></i> Bir-bir darslar</li>
+        <li><i class="fas fa-check-circle"></i> Siz tanlagan mavzu</li>
+        <li><i class="fas fa-check-circle"></i> Qulay vaqt</li>
+        <li><i class="fas fa-check-circle"></i> Online yoki offline</li>
+        <li><i class="fas fa-check-circle"></i> Shaxsiy o'quv reja</li>
+        <li><i class="fas fa-check-circle"></i> To'liq e'tibor</li>
+      </ul>
+      <a href="https://t.me/SADULLA_OTAYEV" target="_blank" class="price-btn">Bog'lanish</a>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="section-tag">Natijalar</div>
+  <h2 class="section-title">O'quvchilarimizning yutuqlari</h2>
+  <p class="section-sub">Milliy sertifikatlar va DTM natijalaridan tanlanma.</p>
+  <div class="results-grid reveal">
+    <div class="result-card">
+      <div class="result-score">81.7%</div>
+      <div class="result-name">Maxsudbekova Asaloy</div>
+      <div class="result-subject">Milliy sertifikat · Mart 2026 · B1+ daraja</div>
+      <div class="result-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+    </div>
+    <div class="result-card">
+      <div class="result-score">94.2%</div>
+      <div class="result-name">DTM g'olibi</div>
+      <div class="result-subject">Matematika · 2025 yil</div>
+      <div class="result-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+    </div>
+    <div class="result-card">
+      <div class="result-score">Top 5</div>
+      <div class="result-name">Viloyat olimpiadasi</div>
+      <div class="result-subject">Matematika · 2024 yil</div>
+      <div class="result-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+    </div>
+    <div class="result-card">
+      <div class="result-score">89%</div>
+      <div class="result-name">AT imtihoni</div>
+      <div class="result-subject">Matematika · 2025 yil</div>
+      <div class="result-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-tag">Sharhlar</div>
+  <h2 class="section-title">O'quvchilar nima deydi?</h2>
+  <p class="section-sub">Faqat haqiqiy 5 yulduzli sharhlar.</p>
+  <div class="reviews-grid reveal" id="reviewsGrid">
+    <div class="review-card">
+      <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <p class="review-text">"Sadulla aka tufayli matematikadan qo'rquvim yo'qoldi. DTM da 90 ball oldim — bu orzuim edi!"</p>
+      <div class="review-author">
+        <div class="review-avatar">AK</div>
+        <div>
+          <div class="review-author-name">Aziz Karimov</div>
+          <div class="review-author-class">11-sinf · DTM 2025</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <p class="review-text">"Xayrulla aka tushunarli tushuntiradi. Guruh kichik bo'lgani uchun hamma savollarga javob olamiz."</p>
+      <div class="review-author">
+        <div class="review-avatar">MN</div>
+        <div>
+          <div class="review-author-name">Malika Nazarova</div>
+          <div class="review-author-class">9-sinf</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <p class="review-text">"Umidbek aka geometriyani juda yaxshi o'rgatadi. Olimpiadaga tayyorlanib, viloyatda 3-o'rinni oldim!"</p>
+      <div class="review-author">
+        <div class="review-avatar">JT</div>
+        <div>
+          <div class="review-author-name">Jamshid Toshmatov</div>
+          <div class="review-author-class">10-sinf · Olimpiada</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVIEW FORM -->
+  <div class="review-form-wrap reveal">
+    <h3>Sharh qoldiring</h3>
+    <p>Siz ham o'z fikringizni baham ko'ring. Faqat 5 yulduzli sharhlar ko'rsatiladi.</p>
+    <div class="star-select" id="starSelect">
+      <i class="fas fa-star" data-val="1"></i>
+      <i class="fas fa-star" data-val="2"></i>
+      <i class="fas fa-star" data-val="3"></i>
+      <i class="fas fa-star" data-val="4"></i>
+      <i class="fas fa-star" data-val="5"></i>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Ismingiz</label>
+        <input type="text" id="rName" placeholder="Ism familiya">
+      </div>
+      <div class="form-group">
+        <label>Sinf</label>
+        <input type="text" id="rClass" placeholder="masalan: 11-sinf">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Sharh</label>
+      <textarea id="rText" rows="3" placeholder="Fikringizni yozing..."></textarea>
+    </div>
+    <button class="submit-btn" onclick="submitReview()">Sharh yuborish</button>
+    <div class="form-success" id="reviewSuccess">
+      <i class="fas fa-check-circle" style="font-size:24px; margin-bottom:8px; display:block;"></i>
+      Rahmat! Sharhingiz qabul qilindi.
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag">Aloqa</div>
+  <h2 class="section-title">Bog'laning</h2>
+  <p class="section-sub">Savollaringiz bormi? Yoki darhol ro'yxatdan o'tmoqchimisiz? Biz tayyor!</p>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <a href="https://t.me/SADULLA_OTAYEV" target="_blank" class="contact-item">
+        <div class="contact-item-icon tg"><i class="fab fa-telegram"></i></div>
+        <div>
+          <div class="contact-item-label">Telegram (shaxsiy)</div>
+          <div class="contact-item-value">@SADULLA_OTAYEV</div>
+        </div>
+      </a>
+      <a href="https://t.me/khiva_math" target="_blank" class="contact-item">
+        <div class="contact-item-icon ch"><i class="fab fa-telegram"></i></div>
+        <div>
+          <div class="contact-item-label">Telegram kanal</div>
+          <div class="contact-item-value">@khiva_math</div>
+        </div>
+      </a>
+      <a href="tel:+998914250740" class="contact-item">
+        <div class="contact-item-icon ph"><i class="fas fa-phone"></i></div>
+        <div>
+          <div class="contact-item-label">Telefon</div>
+          <div class="contact-item-value">91-425-07-40</div>
+        </div>
+      </a>
+    </div>
+    <div class="contact-form-box">
+      <h3>Ariza yuborish</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Ismingiz</label>
+          <input type="text" id="cName" placeholder="Ism familiya">
+        </div>
+        <div class="form-group">
+          <label>Telefon</label>
+          <input type="tel" id="cPhone" placeholder="+998 __ ___ __ __">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Sinf</label>
+        <select id="cClass">
+          <option value="">Tanlang...</option>
+          <option>7-sinf</option>
+          <option>8-sinf</option>
+          <option>9-sinf</option>
+          <option>10-sinf</option>
+          <option>11-sinf</option>
+          <option>Individual</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Xabar (ixtiyoriy)</label>
+        <textarea id="cMsg" rows="3" placeholder="Savolingiz yoki izohingiz..."></textarea>
+      </div>
+      <button class="submit-btn" onclick="sendContact()">
+        <i class="fab fa-telegram" style="margin-right:8px;"></i>Telegram orqali yuborish
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2024 <span>KHIVA MATH</span> · Sadulla Otayev · Barcha huquqlar himoyalangan</p>
+  <p style="margin-top:6px;">Xiva, O'zbekiston · <a href="tel:+998914250740" style="color:var(--gold); text-decoration:none;">91-425-07-40</a></p>
+</footer>
+
+<!-- FLOAT BTNS -->
+<div class="float-btns">
+  <a href="https://t.me/SADULLA_OTAYEV" target="_blank" class="float-btn tg" title="Telegram"><i class="fab fa-telegram"></i></a>
+  <a href="tel:+998914250740" class="float-btn ph" title="Qo'ng'iroq"><i class="fas fa-phone"></i></a>
+</div>
+
+<script>
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Star rating
+  let selectedStars = 5;
+  const stars = document.querySelectorAll('#starSelect i');
+  stars.forEach(star => {
+    star.classList.add('active');
+    star.addEventListener('mouseover', function() {
+      const val = +this.dataset.val;
+      stars.forEach((s, i) => s.style.color = i < val ? 'var(--gold)' : '#cbd5e1');
+    });
+    star.addEventListener('mouseout', function() {
+      stars.forEach((s, i) => s.style.color = i < selectedStars ? 'var(--gold)' : '#cbd5e1');
+    });
+    star.addEventListener('click', function() {
+      selectedStars = +this.dataset.val;
+      stars.forEach((s, i) => {
+        s.style.color = i < selectedStars ? 'var(--gold)' : '#cbd5e1';
+        s.classList.toggle('active', i < selectedStars);
+      });
+    });
+  });
+
+  // Submit review
+  function submitReview() {
+    const name = document.getElementById('rName').value.trim();
+    const cls = document.getElementById('rClass').value.trim();
+    const text = document.getElementById('rText').value.trim();
+
+    if (!name || !text) { alert("Ism va sharh yozing!"); return; }
+    if (selectedStars < 5) { alert("Faqat 5 yulduzli sharhlar qabul qilinadi!"); return; }
+
+    // Add card
+    const grid = document.getElementById('reviewsGrid');
+    const initials = name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0,2);
+    const card = document.createElement('div');
+    card.className = 'review-card';
+    card.innerHTML = `
+      <div class="review-stars">${'<i class="fas fa-star"></i>'.repeat(5)}</div>
+      <p class="review-text">"${text}"</p>
+      <div class="review-author">
+        <div class="review-avatar">${initials}</div>
+        <div>
+          <div class="review-author-name">${name}</div>
+          <div class="review-author-class">${cls}</div>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+
+    document.getElementById('rName').value = '';
+    document.getElementById('rClass').value = '';
+    document.getElementById('rText').value = '';
+    selectedStars = 5;
+    stars.forEach(s => s.style.color = 'var(--gold)');
+
+    const s = document.getElementById('reviewSuccess');
+    s.style.display = 'block';
+    setTimeout(() => s.style.display = 'none', 3000);
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  // Contact form
+  function sendContact() {
+    const name = document.getElementById('cName').value.trim();
+    const phone = document.getElementById('cPhone').value.trim();
+    const cls = document.getElementById('cClass').value;
+    const msg = document.getElementById('cMsg').value.trim();
+
+    if (!name || !phone) { alert("Ism va telefon raqamini kiriting!"); return; }
+    const text = encodeURIComponent(`📚 Yangi ariza - KHIVA MATH\n\n👤 Ism: ${name}\n📞 Tel: ${phone}\n🎓 Sinf: ${cls || "Ko'rsatilmagan"}\n💬 Xabar: ${msg || "Yo'q"}`);
+    window.open(`https://t.me/SADULLA_OTAYEV?text=${text}`, '_blank');
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
