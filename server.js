@@ -2,12 +2,12 @@ const express = require('express');
 const fs = require('fs');
 const path = require('path');
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(express.static('public'));
 
-const DB_FILE = path.join(__dirname, 'database.json');
+const DB_FILE = '/data/database.json';
 
 // DB mavjud bo'lmasa yaratish
 if (!fs.existsSync(DB_FILE)) {
