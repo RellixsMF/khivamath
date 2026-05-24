@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KhivaMatematika — Onlayn Darslar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root {
+  --bg: #030303; --bg-card: #0A0A0F; --bg-input: #12121A; --border: rgba(255,255,255,0.06);
+  --gold: #D4A853; --gold-glow: rgba(212,168,83,0.15); --text: #F3F4F6;
+  --muted: #8E929E; --green: #10B981; --red: #EF4444; --blue: #3B82F6;
+}
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Plus Jakarta Sans',sans-serif; }
+html { scroll-behavior:smooth; background:var(--bg); color:var(--text); }
+body { overflow-x:hidden; }
+
+/* NAV */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  height:70px; display:flex; align-items:center; justify-content:space-between;
+  padding:0 40px; background:rgba(3,3,3,0.85); backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.logo { display:flex; align-items:center; gap:10px; font-family:'Playfair Display',serif; font-size:22px; font-weight:600; color:var(--text); text-decoration:none; }
+.logo span { color:var(--gold); font-style:italic; }
+.nav-links { display:flex; gap:24px; }
+.nav-links a { color:var(--muted); text-decoration:none; font-size:14px; font-weight:500; transition:0.2s; }
+.nav-links a:hover { color:var(--gold); }
+.nav-actions { display:flex; align-items:center; gap:15px; }
+.btn { background:var(--gold); color:#000; border:none; padding:10px 22px; border-radius:8px; font-size:14px; font-weight:700; cursor:pointer; transition:0.2s; }
+.btn:hover { opacity:0.88; }
+.admin-trigger { background:none; border:none; color:transparent; font-size:10px; cursor:pointer; padding:5px; }
+
+/* HERO */
+.hero { min-height:88vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:120px 20px 60px; position:relative; }
+.hero-glow { position:absolute; width:600px; height:600px; background:radial-gradient(circle, var(--gold-glow) 0%, transparent 70%); top:30%; left:50%; transform:translate(-50%,-50%); pointer-events:none; z-index:-1; }
+.badge-math { display:inline-flex; align-items:center; gap:6px; background:rgba(212,168,83,0.08); border:1px solid rgba(212,168,83,0.2); padding:6px 16px; border-radius:100px; font-size:12px; font-weight:600; color:var(--gold); margin-bottom:24px; }
+.hero h1 { font-family:'Playfair Display',serif; font-size:clamp(36px,6vw,80px); font-weight:400; line-height:1.1; margin-bottom:20px; }
+.hero h1 em { font-style:italic; color:var(--gold); }
+.hero p { max-width:580px; color:var(--muted); font-size:16px; margin-bottom:35px; line-height:1.7; }
+
+/* SECTIONS */
+.section { padding:80px 40px; max-width:1200px; margin:0 auto; }
+.section-title { font-family:'Playfair Display',serif; font-size:32px; margin-bottom:30px; }
+.math-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:20px; }
+.math-card { background:var(--bg-card); border:1px solid var(--border); padding:25px; border-radius:12px; transition:0.3s; }
+.math-card:hover { border-color:rgba(212,168,83,0.25); }
+.math-card i { font-size:32px; color:var(--gold); margin-bottom:15px; display:block; }
+.courses-container { display:grid; grid-template-columns:repeat(auto-fill, minmax(310px,1fr)); gap:24px; }
+.course-card { background:var(--bg-card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:0.3s; }
+.course-card:hover { border-color:rgba(212,168,83,0.3); transform:translateY(-3px); }
+.course-banner { height:150px; background:#12121A; display:flex; align-items:center; justify-content:center; position:relative; }
+.course-banner i { font-size:52px; color:var(--gold); }
+.course-badge { position:absolute; top:14px; right:14px; background:rgba(3,3,3,0.75); padding:4px 10px; border-radius:6px; font-size:11px; border:1px solid var(--border); color:var(--gold); }
+.course-content { padding:22px; }
+
+/* ===== LOCK SCREEN ===== */
+#lockScreen {
+  display:none; position:fixed; inset:0; z-index:500;
+  background:rgba(3,3,3,0.96); backdrop-filter:blur(20px);
+  align-items:center; justify-content:center; flex-direction:column;
+  text-align:center; padding:20px;
+}
+#lockScreen.active { display:flex; }
+.lock-icon {
+  width:110px; height:110px; border-radius:50%;
+  background:rgba(212,168,83,0.08); border:2px solid rgba(212,168,83,0.25);
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:28px; animation:lockPulse 2.5s infinite;
+}
+.lock-icon i { font-size:48px; color:var(--gold); }
+@keyframes lockPulse {
+  0%,100% { box-shadow:0 0 0 0 rgba(212,168,83,0.3); }
+  50% { box-shadow:0 0 0 20px rgba(212,168,83,0); }
+}
+.lock-title { font-family:'Playfair Display',serif; font-size:32px; margin-bottom:10px; }
+.lock-sub { color:var(--muted); font-size:15px; margin-bottom:35px; max-width:420px; line-height:1.6; }
+.lock-input-wrap {
+  display:flex; gap:10px; max-width:400px; width:100%; margin-bottom:16px;
+}
+.lock-input {
+  flex:1; background:var(--bg-input); border:1px solid var(--border); padding:14px 18px;
+  border-radius:10px; color:var(--text); font-size:16px; font-weight:600;
+  letter-spacing:3px; outline:none; text-align:center; transition:0.2s;
+}
+.lock-input:focus { border-color:var(--gold); }
+.lock-input.shake {
+  animation: shake 0.4s ease;
+  border-color: var(--red) !important;
+}
+@keyframes shake {
+  0%,100%{ transform:translateX(0); }
+  20%{ transform:translateX(-8px); }
+  40%{ transform:translateX(8px); }
+  60%{ transform:translateX(-5px); }
+  80%{ transform:translateX(5px); }
+}
+.lock-hint { font-size:12px; color:var(--muted); }
+.lock-hint a { color:var(--gold); text-decoration:none; cursor:pointer; }
+.lock-close { margin-top:25px; background:none; border:none; color:var(--muted); cursor:pointer; font-size:13px; padding:8px; }
+
+/* ===== LESSONS SECTION ===== */
+#learningSection { display:none; padding:80px 40px; max-width:1200px; margin:0 auto; }
+.lessons-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:30px; flex-wrap:wrap; gap:15px; }
+.user-badge { display:flex; align-items:center; gap:10px; background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.25); padding:8px 16px; border-radius:8px; font-size:13px; color:var(--green); }
+.lessons-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px,1fr)); gap:24px; }
+.lesson-card { background:var(--bg-card); border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+.lesson-video { width:100%; aspect-ratio:16/9; border:none; }
+.lesson-info { padding:16px; }
+.lesson-num { font-size:11px; color:var(--gold); font-weight:600; letter-spacing:1px; margin-bottom:5px; }
+
+/* MODALS */
+.modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.85); backdrop-filter:blur(12px); z-index:1000; display:none; align-items:center; justify-content:center; padding:20px; }
+.modal-overlay.active { display:flex; }
+.modal-box { background:var(--bg-card); border:1px solid var(--border); width:100%; max-width:440px; border-radius:18px; padding:32px; position:relative; }
+.modal-title { font-family:'Playfair Display',serif; font-size:24px; margin-bottom:6px; }
+.modal-sub { color:var(--muted); font-size:13px; margin-bottom:24px; }
+.form-control { width:100%; background:var(--bg-input); border:1px solid var(--border); padding:13px 15px; border-radius:9px; color:var(--text); outline:none; margin-top:10px; font-size:14px; transition:0.2s; }
+.form-control:focus { border-color:rgba(212,168,83,0.4); }
+.form-label { font-size:12px; color:var(--muted); margin-top:14px; display:block; font-weight:500; }
+.success-box { background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.25); border-radius:10px; padding:16px; margin-top:16px; display:none; }
+.key-display { font-size:26px; font-weight:700; letter-spacing:4px; color:var(--green); text-align:center; padding:10px; }
+
+/* ADMIN PANEL */
+#adminPanel { position:fixed; inset:0; background:var(--bg); z-index:2000; display:none; flex-direction:column; }
+#adminPanel.active { display:flex; }
+.admin-header { height:70px; background:var(--bg-card); border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; padding:0 40px; }
+.admin-container { display:flex; flex:1; overflow:hidden; }
+.admin-sidebar { width:240px; background:var(--bg-card); border-right:1px solid var(--border); padding:20px 14px; display:flex; flex-direction:column; gap:6px; overflow-y:auto; }
+.admin-menu-btn { display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:8px; color:var(--muted); background:none; border:none; width:100%; text-align:left; cursor:pointer; font-size:14px; transition:0.2s; }
+.admin-menu-btn.active { background:rgba(212,168,83,0.08); color:var(--gold); font-weight:600; }
+.admin-content { flex:1; padding:36px 40px; overflow-y:auto; }
+.admin-page { display:none; }
+.admin-page.active { display:block; }
+.admin-page h2 { font-family:'Playfair Display',serif; font-size:26px; margin-bottom:24px; }
+.stat-card { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:28px 24px; flex:1; min-width:140px; }
+.stat-card h4 { color:var(--muted); font-size:13px; margin-bottom:8px; }
+.stat-card p { font-size:42px; color:var(--gold); font-weight:700; }
+.table-wrapper { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; overflow:hidden; margin-top:20px; }
+table { width:100%; border-collapse:collapse; text-align:left; }
+th { padding:13px 18px; border-bottom:1px solid var(--border); font-size:12px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:0.5px; }
+td { padding:14px 18px; border-bottom:1px solid rgba(255,255,255,0.03); font-size:14px; vertical-align:middle; }
+tr:last-child td { border-bottom:none; }
+.status-badge { padding:4px 10px; border-radius:6px; font-size:11px; font-weight:600; }
+.status-faol { background:rgba(16,185,129,0.1); color:var(--green); }
+.status-kutilmoqda { background:rgba(212,168,83,0.1); color:var(--gold); }
+.status-bloklangan { background:rgba(239,68,68,0.1); color:var(--red); }
+.btn-sm { padding:5px 11px; border-radius:6px; font-size:12px; cursor:pointer; border:none; font-weight:600; transition:0.15s; }
+.btn-green { background:rgba(16,185,129,0.12); color:var(--green); }
+.btn-red { background:rgba(239,68,68,0.1); color:var(--red); }
+.btn-blue { background:rgba(59,130,246,0.1); color:var(--blue); }
+.course-form { display:none; background:var(--bg-card); padding:24px; border-radius:12px; margin-bottom:24px; border:1px solid var(--border); }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo"><i class="ti ti-math-symbols"></i> Khiva<span>Matematika</span></a>
+  <div class="nav-links">
+    <a href="#topics">Yo'nalishlar</a>
+    <a href="#courses">Kurslar</a>
+    <a href="#" id="navLearn">🔐 O'rganish</a>
+  </div>
+  <div class="nav-actions">
+    <button class="btn" onclick="openPaymentModal('Premium A\'zo','599 000 so\'m')">A'zo bo'lish</button>
+    <button class="admin-trigger" onclick="openLoginModal()">·</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="badge-math"><i class="ti ti-infinity"></i> Chuqurlashtirilgan Matematika Platformasi</div>
+  <h1>Mantiqiy va Ilmiy <br><em>Matematika</em> Dunyosi</h1>
+  <p>Abiturientlar, maktab o'quvchilari va olimpiadaga tayyorlanuvchilar uchun maxsus tizimlashtirilgan onlayn darslar.</p>
+  <button class="btn" style="font-size:16px; padding:14px 30px;" onclick="openPaymentModal('Premium A\'zo','599 000 so\'m')">Hoziroq Boshlash →</button>
+</section>
+
+<!-- TOPICS -->
+<section class="section" id="topics">
+  <h2 class="section-title">Matematika Yo'nalishlari</h2>
+  <div class="math-grid">
+    <div class="math-card"><i class="ti ti-variable"></i><h3 style="margin-bottom:8px;">Algebra</h3><p style="color:var(--muted);font-size:13px;">Tenglamalar va funksiyalar</p></div>
+    <div class="math-card"><i class="ti ti-geometry"></i><h3 style="margin-bottom:8px;">Geometriya</h3><p style="color:var(--muted);font-size:13px;">Planimetriya va stereometriya</p></div>
+    <div class="math-card"><i class="ti ti-math-integral"></i><h3 style="margin-bottom:8px;">Analiz</h3><p style="color:var(--muted);font-size:13px;">Hosilalar va integrallar</p></div>
+    <div class="math-card"><i class="ti ti-trophy"></i><h3 style="margin-bottom:8px;">Olimpiada</h3><p style="color:var(--muted);font-size:13px;">Mantiqiy masalalar</p></div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="section" id="courses">
+  <h2 class="section-title">Matematika Kurslari</h2>
+  <div class="courses-container" id="mainCoursesGrid"></div>
+</section>
+
+<!-- LESSONS (faqat kirgan foydalanuvchilar uchun) -->
+<section id="learningSection">
+  <div class="lessons-header">
+    <h2 class="section-title" style="margin:0;">📚 Kurs Materiallari</h2>
+    <div style="display:flex;gap:12px;align-items:center;">
+      <div class="user-badge"><i class="ti ti-circle-check"></i> <span id="welcomeName">A'zo</span></div>
+      <button class="btn" style="background:rgba(239,68,68,0.12);color:var(--red);" onclick="logout()">Chiqish</button>
+    </div>
+  </div>
+  <div class="lessons-grid" id="lessonsGrid"></div>
+</section>
+
+<!-- ===== LOCK SCREEN ===== -->
+<div id="lockScreen">
+  <div class="lock-icon"><i class="ti ti-lock"></i></div>
+  <h2 class="lock-title">Kursga Kirish</h2>
+  <p class="lock-sub">Bu bo'lim faqat Premium a'zolar uchun. Sizga berilgan maxsus kirish kodini kiriting.</p>
+  <div class="lock-input-wrap">
+    <input type="text" id="accessInput" class="lock-input" placeholder="KM-XXXX" maxlength="7"
+      oninput="this.value=this.value.toUpperCase()"
+      onkeydown="if(event.key==='Enter') checkAccess()">
+    <button class="btn" onclick="checkAccess()">Kirish</button>
+  </div>
+  <p class="lock-hint">Kodingiz yo'qmi? <a onclick="openPaymentModal('Premium A\'zo','599 000 so\'m'); closeLock()">A'zo bo'lish →</a></p>
+  <div id="lockError" style="display:none; color:var(--red); font-size:13px; margin-top:10px;"></div>
+  <button class="lock-close" onclick="closeLock()">← Asosiy sahifaga qaytish</button>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal-box">
+    <p class="modal-title">Admin Kirish</p>
+    <p class="modal-sub">Faqat administrator uchun</p>
+    <span class="form-label">Login</span>
+    <input type="text" id="adminUser" class="form-control" placeholder="login">
+    <span class="form-label">Parol</span>
+    <input type="password" id="adminPass" class="form-control" placeholder="••••••••" onkeydown="if(event.key==='Enter') handleLogin()">
+    <button class="btn" style="width:100%; margin-top:20px;" onclick="handleLogin()">Kirish</button>
+    <button onclick="closeModal('loginModal')" style="background:none; color:var(--muted); border:none; margin-top:10px; width:100%; cursor:pointer; font-size:13px;">Yopish</button>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal-box">
+    <p class="modal-title" id="payTariffName">A'zo bo'lish</p>
+    <p style="color:var(--gold); font-size:20px; font-weight:700; margin-bottom:8px;" id="payTariffPrice"></p>
+    <p class="modal-sub">Ariza yuboring, admin tez orada siz bilan bog'lanadi va kirish kodingizni beradi.</p>
+    <span class="form-label">To'liq ismingiz</span>
+    <input type="text" id="payName" class="form-control" placeholder="Ism Familiya">
+    <span class="form-label">Telefon raqamingiz</span>
+    <input type="text" id="payPhone" class="form-control" placeholder="+998 XX XXX XX XX">
+    <button class="btn" style="width:100%; margin-top:20px; background:var(--green); color:#fff;" onclick="submitOrder()">Ariza Yuborish</button>
+
+    <!-- Muvaffaqiyatli bo'lgandan keyin kod ko'rsatish -->
+    <div class="success-box" id="successBox">
+      <p style="color:var(--green); font-size:13px; margin-bottom:8px; text-align:center;">✅ Ariza qabul qilindi! Sizning kodingiz:</p>
+      <div class="key-display" id="generatedKey">—</div>
+      <p style="color:var(--muted); font-size:12px; text-align:center; margin-top:8px;">Bu kodni saqlang. Admin to'lovni tasdiqlagach, kod ishlaydi.</p>
+    </div>
+
+    <button onclick="closeModal('paymentModal')" style="background:none; color:var(--muted); border:none; margin-top:12px; width:100%; cursor:pointer; font-size:13px;">Yopish</button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel">
+  <div class="admin-header">
+    <span class="logo" style="font-size:18px;">Khiva <span>Admin Panel</span></span>
+    <button class="btn" style="background:rgba(239,68,68,0.15); color:var(--red);" onclick="logoutAdmin()">Chiqish</button>
+  </div>
+  <div class="admin-container">
+    <div class="admin-sidebar">
+      <button class="admin-menu-btn active" onclick="switchTab('dash',this)"><i class="ti ti-chart-bar"></i> Statistika</button>
+      <button class="admin-menu-btn" onclick="switchTab('orders',this)"><i class="ti ti-users"></i> A'zolar / Arizalar</button>
+      <button class="admin-menu-btn" onclick="switchTab('courses',this)"><i class="ti ti-book"></i> Kurslar</button>
+      <button class="admin-menu-btn" onclick="switchTab('lessons',this)"><i class="ti ti-video"></i> Darslar</button>
+    </div>
+
+    <div class="admin-content">
+
+      <!-- STATISTIKA -->
+      <div id="tab-dash" class="admin-page active">
+        <h2>Platforma Statistikasi</h2>
+        <div style="display:flex; gap:16px; flex-wrap:wrap;">
+          <div class="stat-card"><h4>Jami Arizalar</h4><p id="statOrders">0</p></div>
+          <div class="stat-card"><h4>Faol A'zolar</h4><p id="statActive">0</p></div>
+          <div class="stat-card"><h4>Kurslar</h4><p id="statCourses">0</p></div>
+        </div>
+      </div>
+
+      <!-- A'ZOLAR / ARIZALAR -->
+      <div id="tab-orders" class="admin-page">
+        <h2>A'zolar va Arizalar</h2>
+        <p style="color:var(--muted); font-size:13px; margin-bottom:10px;">
+          Har bir a'zoga unikal kirish kodi (<b>accessKey</b>) avtomatik yaratiladi. "Faol" qilinganidan keyin o'quvchi kurs materiallariga kira oladi.
+        </p>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Ism / Telefon</th>
+                <th>Kirish Kodi</th>
+                <th>Holat</th>
+                <th>Sana</th>
+                <th>Amal</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- KURSLAR -->
+      <div id="tab-courses" class="admin-page">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+          <h2 style="margin:0;">Kurslar</h2>
+          <button class="btn" onclick="showCourseForm()">+ Yangi Kurs</button>
+        </div>
+        <div class="course-form" id="courseForm">
+          <input type="hidden" id="editId">
+          <div class="form-row">
+            <div><span class="form-label">Kurs nomi</span><input type="text" id="cName" class="form-control" placeholder="Mukammal Algebra"></div>
+            <div><span class="form-label">Badge</span><input type="text" id="cBadge" class="form-control" placeholder="Premium / Bepul"></div>
+            <div><span class="form-label">Narxi</span><input type="text" id="cPrice" class="form-control" placeholder="240 000 so'm"></div>
+            <div><span class="form-label">Ikonka</span><input type="text" id="cIcon" class="form-control" placeholder="ti-calculator"></div>
+          </div>
+          <span class="form-label">Ta'rif</span>
+          <textarea id="cDesc" class="form-control" rows="3" placeholder="Kurs haqida qisqacha"></textarea>
+          <div style="display:flex; gap:10px; margin-top:16px;">
+            <button class="btn" onclick="saveCourse()">Saqlash</button>
+            <button class="btn" style="background:none; color:var(--muted); border:1px solid var(--border);" onclick="hideCourseForm()">Bekor</button>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Nomi</th><th>Narxi</th><th>Badge</th><th>Amal</th></tr></thead>
+            <tbody id="adminCoursesTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- DARSLAR -->
+      <div id="tab-lessons" class="admin-page">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+          <h2 style="margin:0;">Video Darslar</h2>
+          <button class="btn" onclick="showLessonForm()">+ Yangi Dars</button>
+        </div>
+        <div class="course-form" id="lessonForm">
+          <input type="hidden" id="editLessonId">
+          <span class="form-label">Dars sarlavhasi</span>
+          <input type="text" id="lTitle" class="form-control" placeholder="1-dars: Algebra asoslari">
+          <span class="form-label">YouTube Video ID (yoki to'liq URL)</span>
+          <input type="text" id="lVideo" class="form-control" placeholder="dQw4w9WgXcQ">
+          <span class="form-label">Qisqacha tavsif</span>
+          <textarea id="lDesc" class="form-control" rows="2" placeholder="Bu darsda..."></textarea>
+          <div style="display:flex; gap:10px; margin-top:16px;">
+            <button class="btn" onclick="saveLesson()">Saqlash</button>
+            <button class="btn" style="background:none; color:var(--muted); border:1px solid var(--border);" onclick="hideLessonForm()">Bekor</button>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>#</th><th>Sarlavha</th><th>Video ID</th><th>Amal</th></tr></thead>
+            <tbody id="adminLessonsTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// ========== API ==========
+async function api(path, method='GET', body=null) {
+  const opt = { method, headers: {'Content-Type':'application/json'} };
+  if(body) opt.body = JSON.stringify(body);
+  const res = await fetch('/api'+path, opt);
+  return res.json();
+}
+
+// ========== LOCK / ACCESS ==========
+let currentUser = null;
+
+document.getElementById('navLearn').onclick = (e) => {
+  e.preventDefault();
+  if(currentUser) {
+    document.getElementById('learningSection').scrollIntoView({behavior:'smooth'});
+  } else {
+    document.getElementById('lockScreen').classList.add('active');
+  }
+};
+
+function closeLock() {
+  document.getElementById('lockScreen').classList.remove('active');
+  document.getElementById('accessInput').value = '';
+  document.getElementById('lockError').style.display = 'none';
+}
+
+async function checkAccess() {
+  const code = document.getElementById('accessInput').value.trim().toUpperCase();
+  if(!code) return;
+
+  const inp = document.getElementById('accessInput');
+  const errEl = document.getElementById('lockError');
+  errEl.style.display = 'none';
+
+  const result = await api('/verify-access', 'POST', { accessKey: code });
+
+  if(result.success) {
+    currentUser = result.name;
+    closeLock();
+    await loadLessons();
+    document.getElementById('welcomeName').textContent = result.name;
+    document.getElementById('learningSection').style.display = 'block';
+    setTimeout(() => {
+      document.getElementById('learningSection').scrollIntoView({behavior:'smooth'});
+    }, 100);
+  } else {
+    inp.classList.add('shake');
+    setTimeout(() => inp.classList.remove('shake'), 500);
+    if(result.reason === 'not_found') {
+      errEl.textContent = '❌ Bunday kod topilmadi. Kodni togri kiriting.';
+    } else if(result.reason === 'not_active') {
+      errEl.textContent = '⏳ Kodingiz hali tasdiqlanmagan. Admin tolovni tasdiqlaguncha kuting.';
+    } else {
+      errEl.textContent = '❌ Xatolik yuz berdi.';
+    }
+    errEl.style.display = 'block';
+  }
+}
+
+function logout() {
+  currentUser = null;
+  document.getElementById('learningSection').style.display = 'none';
+  document.getElementById('lessonsGrid').innerHTML = '';
+}
+
+async function loadLessons() {
+  const lessons = await api('/lessons');
+  const grid = document.getElementById('lessonsGrid');
+  if(!lessons.length) {
+    grid.innerHTML = '<p style="color:var(--muted);">Hozircha darslar qo\'shilmagan.</p>';
+    return;
+  }
+  grid.innerHTML = lessons.map((l, i) => {
+    // YouTube ID yoki to'liq URL qabul qiladi
+    let vid = l.videoUrl || '';
+    if(vid.includes('youtube.com') || vid.includes('youtu.be')) {
+      const match = vid.match(/(?:v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if(match) vid = match[1];
+    }
+    const embedUrl = `https://www.youtube.com/embed/${vid}`;
+    return `
+      <div class="lesson-card">
+        <iframe class="lesson-video" src="${embedUrl}" allowfullscreen></iframe>
+        <div class="lesson-info">
+          <p class="lesson-num">DARS ${i+1}</p>
+          <h3 style="margin-bottom:5px; font-size:15px;">${l.title}</h3>
+          <p style="color:var(--muted); font-size:13px;">${l.desc || ''}</p>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ========== RENDER MAIN ==========
+async function renderMain() {
+  const courses = await api('/courses');
+  document.getElementById('mainCoursesGrid').innerHTML = courses.map(c => `
+    <div class="course-card">
+      <div class="course-banner">
+        <i class="ti ${c.icon || 'ti-calculator'}"></i>
+        ${c.badge ? `<span class="course-badge">${c.badge}</span>` : ''}
+      </div>
+      <div class="course-content">
+        <h3 style="margin-bottom:8px;">${c.name}</h3>
+        <p style="font-size:13px;color:var(--muted);">${c.desc || ''}</p>
+        <div style="margin-top:14px;color:var(--gold);font-weight:700;">${c.price}</div>
+        <button class="btn" style="margin-top:14px; width:100%;" 
+          onclick="openPaymentModal('${c.name}','${c.price}')">A'zo bo'lish</button>
+      </div>
+    </div>`).join('');
+}
+
+// ========== PAYMENT / ORDER ==========
+function openPaymentModal(name, price) {
+  document.getElementById('payTariffName').innerText = name;
+  document.getElementById('payTariffPrice').innerText = price;
+  document.getElementById('successBox').style.display = 'none';
+  document.getElementById('payName').value = '';
+  document.getElementById('payPhone').value = '';
+  document.getElementById('paymentModal').classList.add('active');
+}
+
+async function submitOrder() {
+  const name = document.getElementById('payName').value.trim();
+  const phone = document.getElementById('payPhone').value.trim();
+  const tariff = document.getElementById('payTariffName').innerText;
+  if(!name || !phone) { alert('Ism va telefon raqamingizni kiriting!'); return; }
+
+  const res = await api('/orders', 'POST', { name, phone, tariff });
+  if(res.success) {
+    document.getElementById('generatedKey').textContent = res.accessKey;
+    document.getElementById('successBox').style.display = 'block';
+    document.getElementById('payName').value = '';
+    document.getElementById('payPhone').value = '';
+  } else {
+    alert('Xatolik: ' + (res.error || 'nomalum'));
+  }
+}
+
+// ========== ADMIN LOGIN ==========
+function openLoginModal() { document.getElementById('loginModal').classList.add('active'); }
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+function logoutAdmin() { document.getElementById('adminPanel').classList.remove('active'); }
+
+function handleLogin() {
+  const u = document.getElementById('adminUser').value;
+  const p = document.getElementById('adminPass').value;
+  if(u === 'khivamath' && p === 'khivamath599') {
+    closeModal('loginModal');
+    document.getElementById('adminPanel').classList.add('active');
+    renderAdmin();
+  } else {
+    alert('Xato login yoki parol!');
+  }
+}
+
+// ========== ADMIN RENDER ==========
+async function renderAdmin() {
+  const [courses, orders, lessons] = await Promise.all([api('/courses'), api('/orders'), api('/lessons')]);
+  const activeCount = orders.filter(o => o.status === 'Faol').length;
+
+  document.getElementById('statOrders').textContent = orders.length;
+  document.getElementById('statActive').textContent = activeCount;
+  document.getElementById('statCourses').textContent = courses.length;
+
+  // ARIZALAR
+  document.getElementById('adminOrdersTable').innerHTML = orders.slice().reverse().map(o => `
+    <tr>
+      <td><b>${o.name}</b><br><small style="color:var(--muted)">${o.phone}</small></td>
+      <td><code style="color:var(--gold); font-size:15px; letter-spacing:2px;">${o.accessKey || '—'}</code></td>
+      <td><span class="status-badge status-${o.status === 'Faol' ? 'faol' : o.status === 'Bloklangan' ? 'bloklangan' : 'kutilmoqda'}">${o.status}</span></td>
+      <td style="color:var(--muted); font-size:12px;">${o.date}</td>
+      <td style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn-sm btn-green" onclick="setStatus(${o.id},'Faol')">✅ Faol</button>
+        <button class="btn-sm btn-red" onclick="setStatus(${o.id},'Bloklangan')">🚫 Blok</button>
+      </td>
+    </tr>`).join('');
+
+  // KURSLAR
+  document.getElementById('adminCoursesTable').innerHTML = courses.map(c => `
+    <tr>
+      <td><b>${c.name}</b></td>
+      <td>${c.price}</td>
+      <td><span style="color:var(--gold); font-size:12px;">${c.badge || '—'}</span></td>
+      <td style="display:flex; gap:6px;">
+        <button class="btn-sm btn-blue" onclick='editCourse(${JSON.stringify(c)})'>✏️ Edit</button>
+        <button class="btn-sm btn-red" onclick="deleteCourse(${c.id})">🗑️ O'chir</button>
+      </td>
+    </tr>`).join('');
+
+  // DARSLAR
+  document.getElementById('adminLessonsTable').innerHTML = (lessons||[]).map((l,i) => `
+    <tr>
+      <td style="color:var(--muted);">${i+1}</td>
+      <td><b>${l.title}</b><br><small style="color:var(--muted)">${l.desc||''}</small></td>
+      <td><code style="color:var(--blue); font-size:12px;">${l.videoUrl}</code></td>
+      <td style="display:flex; gap:6px;">
+        <button class="btn-sm btn-blue" onclick='editLesson(${JSON.stringify(l)})'>✏️ Edit</button>
+        <button class="btn-sm btn-red" onclick="deleteLesson(${l.id})">🗑️</button>
+      </td>
+    </tr>`).join('');
+}
+
+async function setStatus(id, status) {
+  await api('/orders/status', 'POST', { id, status });
+  renderAdmin();
+}
+
+// ========== COURSES ADMIN ==========
+function showCourseForm() { document.getElementById('courseForm').style.display='block'; document.getElementById('editId').value=''; }
+function hideCourseForm() { document.getElementById('courseForm').style.display='none'; }
+function editCourse(c) {
+  showCourseForm();
+  document.getElementById('editId').value = c.id;
+  document.getElementById('cName').value = c.name;
+  document.getElementById('cBadge').value = c.badge;
+  document.getElementById('cPrice').value = c.price;
+  document.getElementById('cIcon').value = c.icon;
+  document.getElementById('cDesc').value = c.desc;
+}
+async function saveCourse() {
+  const data = {
+    id: document.getElementById('editId').value || null,
+    name: document.getElementById('cName').value,
+    badge: document.getElementById('cBadge').value,
+    price: document.getElementById('cPrice').value,
+    icon: document.getElementById('cIcon').value,
+    desc: document.getElementById('cDesc').value,
+  };
+  if(!data.name) return alert('Kurs nomi majburiy!');
+  await api('/courses','POST',data);
+  hideCourseForm(); renderAdmin(); renderMain();
+}
+async function deleteCourse(id) {
+  if(confirm("Kursni o'chirasizmi?")) { await fetch('/api/courses/'+id,{method:'DELETE'}); renderAdmin(); renderMain(); }
+}
+
+// ========== LESSONS ADMIN ==========
+function showLessonForm() { document.getElementById('lessonForm').style.display='block'; document.getElementById('editLessonId').value=''; }
+function hideLessonForm() { document.getElementById('lessonForm').style.display='none'; }
+function editLesson(l) {
+  showLessonForm();
+  document.getElementById('editLessonId').value = l.id;
+  document.getElementById('lTitle').value = l.title;
+  document.getElementById('lVideo').value = l.videoUrl;
+  document.getElementById('lDesc').value = l.desc || '';
+}
+async function saveLesson() {
+  const data = {
+    id: document.getElementById('editLessonId').value || null,
+    title: document.getElementById('lTitle').value,
+    videoUrl: document.getElementById('lVideo').value,
+    desc: document.getElementById('lDesc').value,
+  };
+  if(!data.title || !data.videoUrl) return alert('Sarlavha va Video ID majburiy!');
+  await api('/lessons','POST',data);
+  hideLessonForm(); renderAdmin();
+}
+async function deleteLesson(id) {
+  if(confirm("Darsni o'chirasizmi?")) { await fetch('/api/lessons/'+id,{method:'DELETE'}); renderAdmin(); }
+}
+
+// ========== HELPERS ==========
+function switchTab(tab, btn) {
+  document.querySelectorAll('.admin-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.admin-menu-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  btn.classList.add('active');
+}
+
+window.onload = renderMain;
+</script>
+</body>
+</html>

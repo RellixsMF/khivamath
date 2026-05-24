@@ -1,0 +1,46 @@
+{
+  "courses": [
+    {
+      "id": 1,
+      "name": "Mukammal Algebra",
+      "badge": "Premium",
+      "price": "240 000 so'm",
+      "icon": "ti-variable",
+      "desc": "Noldan boshlab murakkab funksiyalargacha."
+    },
+    {
+      "id": 1779615162915,
+      "name": "Majburiy Blok",
+      "badge": "Premiujm",
+      "price": "400 000 so'm",
+      "icon": "",
+      "desc": "Bu Kursda siz 3 oy ichida majburiy blokni urganasiz"
+    },
+    {
+      "id": 1779615496661,
+      "name": "DTM",
+      "badge": "",
+      "price": "350 000",
+      "icon": "",
+      "desc": ""
+    }
+  ],
+  "orders": [
+  
+  ],
+  "players": [],
+  "lessons": [
+    {
+      "id": 1,
+      "title": "1-dars: Algebra asoslari",
+      "videoUrl": "VIDEO_ID_1",
+      "desc": "Kirish darsi"
+    },
+    {
+      "id": 2,
+      "title": "2-dars: Tenglamalar",
+      "videoUrl": "VIDEO_ID_2",
+      "desc": "Chiziqli tenglamalar"
+    }
+  ]
+}
